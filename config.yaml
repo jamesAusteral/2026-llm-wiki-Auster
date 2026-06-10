@@ -1,0 +1,60 @@
+# =============================================================================
+# LLM Wiki Configuration
+# =============================================================================
+# This file controls how the wiki engine operates. Edit it to customize
+# behavior for your domain.
+
+# ---------------------------------------------------------------------------
+# Paths - relative to this config file's location
+# ---------------------------------------------------------------------------
+paths:
+  raw_dir: "raw"            # Where source documents live (immutable)
+  wiki_dir: "wiki"          # Where LLM-generated wiki pages live
+  index_file: "wiki/index.md"   # Content-oriented catalog of all pages
+  log_file: "wiki/log.md"       # Chronological record of operations
+
+# ---------------------------------------------------------------------------
+# LLM settings
+# ---------------------------------------------------------------------------
+llm:
+  # Which Claude model to use.
+  # - claude-sonnet-4-6: Good balance of capability and cost (recommended)
+  # - claude-opus-4-8:   Most capable, for complex synthesis tasks
+  # - claude-haiku-4-5:  Fast and cheap, for simple tasks
+  model: "claude-sonnet-4-6"
+
+  # Maximum tokens to generate in a single LLM response
+  max_tokens: 4096
+
+  # Temperature (0.0 = deterministic, 1.0 = creative)
+  # For wiki maintenance we want consistent, factual output
+  temperature: 0.2
+
+# ---------------------------------------------------------------------------
+# Wiki structure conventions
+# ---------------------------------------------------------------------------
+wiki:
+  # Page categories used in the index
+  categories:
+    - entities      # People, organizations, places, things
+    - concepts      # Ideas, theories, frameworks
+    - sources       # Summaries of ingested source documents
+    - topics        # Broader topic overviews that link to entities/concepts
+    - comparisons   # Side-by-side comparisons generated from queries
+
+  # Naming convention for wiki page files (used for lint checks)
+  # Example: "entity-llm.md" or "concept-vector-search.md"
+  page_prefixes:
+    entity: "entity-"
+    concept: "concept-"
+    source: "source-"
+    topic: "topic-"
+    comparison: "comparison-"
+
+# ---------------------------------------------------------------------------
+# Log format
+# ---------------------------------------------------------------------------
+log:
+  # Prefix for each log entry. The default makes logs grep-able:
+  #   grep "^## \[" wiki/log.md | tail -5   # last 5 entries
+  entry_prefix: "## [{date}] {operation} | {title}"

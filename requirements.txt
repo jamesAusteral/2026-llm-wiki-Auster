@@ -1,0 +1,9 @@
+# LLM Wiki - Python dependencies
+# Install: pip install -r requirements.txt
+
+# Anthropic Python SDK - for calling Claude API
+anthropic>=0.39.0
+
+# YAML config parsing (part of standard library in modern Python,
+# but we include it for compatibility)
+pyyaml>=6.0
