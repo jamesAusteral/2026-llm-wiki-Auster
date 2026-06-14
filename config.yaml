@@ -14,21 +14,44 @@ paths:
   log_file: "wiki/log.md"       # Chronological record of operations
 
 # ---------------------------------------------------------------------------
-# LLM settings
+# LLM Provider Settings
 # ---------------------------------------------------------------------------
 llm:
-  # Which Claude model to use.
-  # - claude-sonnet-4-6: Good balance of capability and cost (recommended)
-  # - claude-opus-4-8:   Most capable, for complex synthesis tasks
-  # - claude-haiku-4-5:  Fast and cheap, for simple tasks
-  model: "claude-sonnet-4-6"
+  # Which LLM provider to use: "deepseek" or "anthropic"
+  provider: "deepseek"
 
   # Maximum tokens to generate in a single LLM response
   max_tokens: 4096
 
   # Temperature (0.0 = deterministic, 1.0 = creative)
-  # For wiki maintenance we want consistent, factual output
   temperature: 0.2
+
+  # -------------------------------------------------------------------
+  # DeepSeek settings (used when provider = "deepseek")
+  # -------------------------------------------------------------------
+  # DeepSeek API key: set environment variable DEEPSEEK_API_KEY
+  #   export DEEPSEEK_API_KEY="sk-..."
+  #
+  # Available models:
+  #   - deepseek-chat      (general purpose, recommended)
+  #   - deepseek-reasoner  (reasoning-heavy tasks, slower)
+  deepseek:
+    model: "deepseek-chat"
+    # DeepSeek API base URL (default, no need to change)
+    base_url: "https://api.deepseek.com"
+
+  # -------------------------------------------------------------------
+  # Anthropic / Claude settings (used when provider = "anthropic")
+  # -------------------------------------------------------------------
+  # Anthropic API key: set environment variable ANTHROPIC_API_KEY
+  #   export ANTHROPIC_API_KEY="sk-ant-..."
+  #
+  # Available models:
+  #   - claude-sonnet-4-6  (good balance, recommended)
+  #   - claude-opus-4-8    (most capable)
+  #   - claude-haiku-4-5   (fast and cheap)
+  anthropic:
+    model: "claude-sonnet-4-6"
 
 # ---------------------------------------------------------------------------
 # Wiki structure conventions

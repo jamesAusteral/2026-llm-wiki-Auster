@@ -1,9 +1,16 @@
 # LLM Wiki - Python dependencies
 # Install: pip install -r requirements.txt
+#
+# You only need to install the SDK for the provider you use:
+#   - DeepSeek (default): openai
+#   - Anthropic (Claude):  anthropic
+# If you only use one provider, comment out or remove the other.
 
-# Anthropic Python SDK - for calling Claude API
+# OpenAI Python SDK - for DeepSeek (and any OpenAI-compatible API)
+openai>=1.0.0
+
+# Anthropic Python SDK - for Claude API
 anthropic>=0.39.0
 
-# YAML config parsing (part of standard library in modern Python,
-# but we include it for compatibility)
+# YAML config parsing
 pyyaml>=6.0

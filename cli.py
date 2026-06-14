@@ -72,21 +72,40 @@ Examples:
     # ---- ingest ----
     ingest_parser = subparsers.add_parser(
         "ingest",
-        help="Process a new source document into the wiki",
+        help="Process source document(s) into the wiki",
         description="""
-Read a source document, ask the LLM to extract key information,
+Read source document(s), ask the LLM to extract key information,
 create new wiki pages, update existing ones, and maintain the index.
 
-The source file should be in the raw/ directory (or anywhere accessible).
-Supported formats: .md (markdown), .txt (plain text).
+Single file mode:
+  python cli.py ingest raw/my-article.md
 
-Example:
-  python cli.py ingest raw/attention-is-all-you-need.md
+Batch mode (process entire directory tree):
+  python cli.py ingest --batch raw/pku-minic
+
+Supported formats: .md (markdown), .txt (plain text).
         """,
     )
     ingest_parser.add_argument(
         "source",
-        help="Path to the source document to ingest",
+        nargs="?",  # Optional — can use --batch instead
+        help="Path to a single source document to ingest",
+    )
+    ingest_parser.add_argument(
+        "--batch", "-b",
+        metavar="DIR",
+        help="Batch-ingest all .md/.txt files in a directory (recursive)",
+    )
+    ingest_parser.add_argument(
+        "--no-recursive",
+        action="store_true",
+        help="With --batch: only process files in the top-level directory",
+    )
+    ingest_parser.add_argument(
+        "--sort", "-s",
+        choices=["name", "none"],
+        default="name",
+        help="With --batch: file ordering (default: name — natural sort order)",
     )
 
     # ---- query ----
@@ -184,8 +203,22 @@ Example:
     engine = WikiEngine(args.config)
 
     if args.command == "ingest":
-        success = engine.ingest(args.source)
-        if not success:
+        # Batch mode: ingest all files in a directory
+        if args.batch:
+            engine.ingest_directory(
+                args.batch,
+                recursive=not args.no_recursive,
+                sort_by=args.sort,
+            )
+        # Single file mode
+        elif args.source:
+            success = engine.ingest(args.source)
+            if not success:
+                sys.exit(1)
+        else:
+            print("✗ Please specify a source file, or use --batch DIR for a directory.")
+            print("   Example: python cli.py ingest raw/my-article.md")
+            print("   Example: python cli.py ingest --batch raw/pku-minic")
             sys.exit(1)
 
     elif args.command == "query":

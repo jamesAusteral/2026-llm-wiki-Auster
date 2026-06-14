@@ -58,11 +58,26 @@ wiki/
 pip install -r requirements.txt
 ```
 
-### 2. 设置 API Key
+> `requirements.txt` 同时列出了 `openai`（DeepSeek 需要）和 `anthropic`（Claude 需要）。
+> 如果你只用其中一个 provider，另一个可以不装。
+
+### 2. 选择 LLM Provider 并设置 API Key
+
+**默认使用 DeepSeek（成本低，推荐）**：
+
+```bash
+export DEEPSEEK_API_KEY="sk-your-deepseek-key"
+```
+
+**或者切换到 Claude**：在 `config.yaml` 中修改 `llm.provider` 为 `"anthropic"`：
 
 ```bash
 export ANTHROPIC_API_KEY="sk-ant-your-key-here"
 ```
+
+**切换 provider 只需两步**：
+1. 修改 `config.yaml` 中 `llm.provider` 的值（`"deepseek"` 或 `"anthropic"`）
+2. 设置对应 provider 的环境变量
 
 > 如果没有 API key，引擎会以 "prompt-only" 模式运行——打印 prompt 但不调用 API。你可以把打印的内容复制粘贴到任何 LLM 中手动操作。
 
@@ -191,8 +206,8 @@ llm-wiki.md 指出，在中等规模（~100 个资料，~几百页）下，让 L
 
 如果你是第一次接触 AI 应用系统，建议按以下顺序阅读代码：
 
-1. **`config.yaml`** — 了解系统的可配置项
-2. **`wiki_engine/llm_client.py`** — 理解 LLM 是如何被"调教"成 wiki 维护者的（重点看 system prompt）
+1. **`config.yaml`** — 了解系统的可配置项，包括如何切换 LLM provider
+2. **`wiki_engine/llm_client.py`** — 理解多 provider 架构（BaseLLMClient → DeepSeekClient / AnthropicClient）+ system prompt 如何"调教" LLM
 3. **`wiki_engine/engine.py`** — 理解 ingest/query/lint 三个核心流程
 4. **`wiki_engine/indexer.py`** — 理解 index 的维护逻辑
 5. **`wiki_engine/logger.py`** — 理解 log 的追加逻辑

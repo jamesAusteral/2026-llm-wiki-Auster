@@ -21,3 +21,8 @@ wiki/_ingest_debug.txt
 
 # Obsidian
 .obsidian/
+
+# Raw source files
+raw/
+
+wiki/
